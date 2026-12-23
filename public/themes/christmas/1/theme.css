@@ -1,0 +1,43 @@
+:root{--bg:#faf8f3;--paper:#edf2e9;--ink:#14211b;--muted:#55625a;--line:#d0d9cc;--accent:#b4232a;--chip:#dee7da;--pine:#174234;--ground:url(ground-light.svg);--cap:url(cap-light.svg);--cane:repeating-linear-gradient(-45deg,#b4232a 0 10px,#fff 10px 20px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1512;--paper:#14201b;--ink:#f0ece1;--muted:#a5b1a8;--line:#283830;--accent:#ff8278;--chip:#1d2c25;--ground:url(ground-dark.svg);--cap:url(cap-dark.svg);--cane:repeating-linear-gradient(-45deg,#c9383a 0 10px,#f0ece1 10px 20px)}}
+body{position:relative;overflow-x:clip}
+body::before,main::before,main::after{content:"";position:absolute;top:0;left:0;right:0;height:90px;background:url(lights.svg) center top repeat-x;pointer-events:none;z-index:1}
+main::before{background-image:url(lights-a.svg);animation:twinkle 3.2s ease-in-out infinite alternate}
+main::after{background-image:url(lights-b.svg);animation:twinkle 3.2s ease-in-out -3.2s infinite alternate}
+.hero{--ink:#f8f3e6;--muted:#c9d6cb;--accent:#f3c871;--bg:#102c23;position:relative;isolation:isolate;overflow-y:clip;color:var(--ink);padding:148px 0 248px;border:0;border-image:linear-gradient(#0a1f18,#133a2d 55%,#3c7660) fill 0//0 100vw}
+.hero::before,.hero::after,h1::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;z-index:-1}
+.hero::before{bottom:-1px;height:310px;background:var(--ground) center bottom/1440px 120px repeat-x,url(forest.svg) center bottom 44px/1440px 260px repeat-x}
+h1::before{top:-420px;bottom:0;background:url(snow-far.svg) center top/420px;opacity:.55;animation:fall-far 26s linear infinite;z-index:-2}
+.hero::after{top:-640px;bottom:0;background:url(snow-near.svg) center top/640px;animation:fall-near 22s linear infinite,sway 7s ease-in-out infinite alternate;-webkit-mask:linear-gradient(90deg,#0004 45%,#000 65%);mask:linear-gradient(90deg,#0004 45%,#000 65%)}
+.cta::before,.cta::after{content:"";position:absolute;right:0;bottom:22px;width:380px;height:480px;background:url(tree.svg) center/contain no-repeat;pointer-events:none;z-index:-1}
+.cta::after{background-image:url(tree-lights.svg);animation:twinkle 2.6s ease-in-out infinite alternate}
+.hero .btn{border-color:#f8f3e680;background:#102c23}
+.hero .btn.primary{background:#c22f2f;border-color:#c22f2f;color:#fff}
+.featured{row-gap:28px}
+.card,.oss{position:relative}
+.card::before,.oss::before{content:"";position:absolute;left:-3px;right:-3px;top:-9px;height:36px;background:var(--cap) left top/320px 36px;background-repeat:round no-repeat;pointer-events:none;z-index:1}
+.card{padding-top:34px}
+.card:hover{border-color:var(--accent)}
+.oss{overflow:visible;border-radius:18px}
+.oss a{padding-top:40px}
+.oss a:first-child{border-radius:17px 0 0 17px}
+.oss a:last-child{border-radius:0 17px 17px 0}
+.filters button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#f8f3e6}
+.index{border-top:0}
+.index::before{content:"";display:block;height:8px;border-radius:4px;background:var(--cane);box-shadow:inset 0 0 0 1px #b4232a}
+.ai{position:relative;border-left:0;padding-left:34px}
+.ai::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:8px;border-radius:4px;background:var(--cane);box-shadow:inset 0 0 0 1px #b4232a}
+footer.wrap{position:relative;isolation:isolate;margin-top:300px;border:0;padding-block:28px 44px;color:#d5e0d7;border-image:linear-gradient(#174234,#174234) fill 0//0 100vw}
+footer.wrap::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;bottom:calc(100% - 22px);height:260px;background:url(forest.svg) center bottom/1440px 260px repeat-x;pointer-events:none;z-index:-1}
+@keyframes twinkle{0%,30%{opacity:1}100%{opacity:.15}}
+@keyframes fall-far{to{transform:translateY(420px)}}
+@keyframes fall-near{to{transform:translateY(640px)}}
+@keyframes sway{from{translate:-14px}to{translate:14px}}
+@media (max-width:860px){
+.hero{padding:116px 0 330px}
+.hero::before{height:250px;background-size:1080px 90px,1080px 195px;background-position:center bottom,center bottom 34px}
+.cta::before,.cta::after{width:246px;height:310px;right:0;bottom:14px}
+.oss a:first-child{border-radius:17px 17px 0 0}
+.oss a:last-child{border-radius:0 0 17px 17px}
+}
+@media (prefers-reduced-motion:reduce){body::before,main::before,main::after,h1::before,.hero::after,.cta::after{animation:none}}
