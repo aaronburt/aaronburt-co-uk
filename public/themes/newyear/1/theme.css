@@ -1,0 +1,6 @@
+h1::after,.lede::before,.lede::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;height:460px;background:url(burst-a.svg) center top/1200px 460px no-repeat;pointer-events:none;z-index:-1;opacity:0;animation:burst 4.5s ease-out infinite}
+.lede::before{background-image:url(burst-b.svg);animation-delay:1.5s}
+.lede::after{background-image:url(burst-c.svg);animation-delay:3s}
+@keyframes burst{0%{opacity:0;transform:scale(.83)}12%{opacity:1}40%{opacity:.8;transform:scale(.97)}70%,100%{opacity:0;transform:scale(1) translateY(14px)}}
+@media (prefers-reduced-motion:reduce){h1::after,.lede::before{animation:none;opacity:.75}.lede::after{animation:none}}
+html{overflow-x:clip}
