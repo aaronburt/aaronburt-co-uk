@@ -9,10 +9,15 @@ const matches = (header, etag) =>
 const applyTheme = (response, theme) =>
   new HTMLRewriter()
     .on('meta[name="theme-color"]', {
-      element: (meta) => void meta.setAttribute("content", theme.color),
+      element: (meta) => {
+        const scheme = meta.getAttribute("media")?.includes("dark") ? "dark" : "light";
+        meta.setAttribute("content", theme.colors[scheme]);
+      },
     })
     .on("head", {
-      element: (head) => void head.append(`<link rel="stylesheet" href="${theme.stylesheet}">`, { html: true }),
+      element: (head) => {
+        for (const href of theme.stylesheets) head.append(`<link rel="stylesheet" href="${href}">`, { html: true });
+      },
     })
     .transform(response);
 
@@ -35,7 +40,7 @@ export default {
     const theme = preview === null ? season.theme : Object.hasOwn(themes, preview) ? themes[preview] : null;
 
     const headers = new Headers(page.headers);
-    const etag = `W/"${opaqueTag(headers.get("ETag") ?? "").replaceAll('"', "")}:${theme?.stylesheet ?? "default"}"`;
+    const etag = `W/"${opaqueTag(headers.get("ETag") ?? "").replaceAll('"', "")}:${theme?.stylesheets.join("+") ?? "default"}"`;
     headers.set("ETag", etag);
     headers.set("Cache-Control", preview === null ? cacheControl(now, season.changesAt) : "no-store");
 
